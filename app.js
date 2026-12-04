@@ -59,6 +59,159 @@
   /* ---- ticker ---- */
   var tk = $("#tk"); tk.innerHTML += tk.innerHTML;
 
+  /* ---- valores (cultura) ---- */
+  var VALS = ["Coragem consciente", "Altíssima tensão", "Propriedade (ownership)", "Lealdade", "Direto ao ponto", "Antifragilidade", "Rigor ético", "Perfeição da entrega", "Inconformismo", "Anti burocracia", "Meritocracia bruta", "Resiliência"];
+  $("#vals").innerHTML = VALS.map(function (v, i) { return '<div class="vl" style="--o:' + i + '"><em>' + pad(i + 1) + "</em>" + v + "</div>"; }).join("");
+
+  /* ---- organogramas ---- */
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function pill(p, o) {
+    if (typeof p === "string") p = { n: p };
+    var c = "pp og" + (p.k ? " k" : "") + (p.ph ? " pph" : "") + (p.lead ? " lead" : "");
+    return '<div class="' + c + '" style="--o:' + o.toFixed(2) + '"><i class="dot' + (p.k || p.lead ? " hl" : "") + '"></i><span><b>' + esc(p.n) + "</b>" + (p.r ? "<small>" + esc(p.r) + "</small>" : "") + "</span></div>";
+  }
+  function stem(o) { return '<i class="ost" style="--o:' + o.toFixed(2) + '"></i>'; }
+  function bdrs(n) { var a = []; for (var i = 0; i < n; i++) a.push({ n: "BDR", ph: 1 }); return a; }
+  var ORGS = {
+    movida: {
+      root: { n: "Luiz Turmina", r: "Gestão do projeto", k: 1 },
+      cols: [
+        { t: "Outbound", s: "8 BDRs", w: 2.1, c: 2, lead: { n: "Pedro Lobo", r: "Gestor comercial" }, ppl: ["Bryan Silva", "Felipe Oliveira", "Gustavo Lima", "Vinícius Matsuda", "Nemércio", "Pedro", "Victor", "Everton"], note: "Pedro Lobo também fala com os executivos da Movida" },
+        { t: "Inbound", s: "3 pessoas", ppl: ["Ingrid", "Mylena", "Juliana"], note: "Pedro Lobo também acompanha" },
+        { t: "Vendas B2B", s: "2 vendedores", ppl: ["Pedro Rocha", "Luan Schuster"], note: "Luiz fala direto com os diretores" },
+        { t: "Seminovos", s: "SDRs", ppl: ["Júlia", "Suzane"], note: "Atendem os leads do QR Code dos carros alugados, no Brasil todo" }
+      ]
+    },
+    unidas: {
+      root: { n: "Luiz Turmina", r: "Gestão do projeto", k: 1 },
+      cols: [
+        { t: "Grandes contas", s: "Outbound", lead: { n: "João Castral", r: "Gestão direta" }, ppl: ["Guilherme", "Gabriel", "Neto"], note: "Luiz também acompanha" },
+        { t: "Pesados", s: "Outbound", lead: { n: "João Castral", r: "Gestão direta" }, ppl: ["Natália", "Astor", "Beatriz", "Rafael"], note: "Luiz também acompanha" },
+        { t: "PME", s: "Prospecção", lead: { n: "João Castral", r: "Acompanha" }, ppl: ["Lucas", "Ana"], note: "Luiz também acompanha" },
+        { t: "Seminovos", s: "SDRs", ppl: ["Daniele", "Gabriela"], note: "Gestão do Luiz" },
+        { t: "Closers", s: "Fechamento", ppl: ["João Gama", "Luiz Peixoto"], note: "Gestão do Luiz" }
+      ]
+    },
+    verdelli: {
+      root: { n: "João HVG", r: "Gestão do projeto", k: 1 },
+      mid: { n: "Aline", r: "Gestora direta", lead: 1 },
+      cols: [
+        { t: "BDRs", s: "7 a 8 pessoas", w: 1.7, c: 2, ppl: bdrs(8) },
+        { t: "Closers", s: "Fechamento", ppl: [{ n: "Daniel Gunther", r: "Closer" }, { n: "Closer", ph: 1 }] }
+      ]
+    }
+  };
+  function renderOrg(d) {
+    var h = pill(d.root, 0);
+    if (d.mid) h += stem(.4) + pill(d.mid, .8);
+    h += stem(1.4) + '<div class="ocols" style="grid-template-columns:' + d.cols.map(function (c) { return (c.w || 1) + "fr"; }).join(" ") + '">';
+    d.cols.forEach(function (c, ci) {
+      var b = 2.4 + ci * 1.1;
+      h += '<div class="oc"><div class="ohead og" style="--o:' + b.toFixed(2) + '"><b>' + esc(c.t) + "</b>" + (c.s ? "<small>" + esc(c.s) + "</small>" : "") + "</div>";
+      if (c.lead) { var l = {}; for (var k in c.lead) l[k] = c.lead[k]; l.lead = 1; h += pill(l, b + .4); }
+      h += '<div class="ppls" data-c="' + (c.c || 1) + '">' + c.ppl.map(function (p, j) { return pill(p, b + .8 + j * .3); }).join("") + "</div>";
+      if (c.note) h += '<div class="onote og" style="--o:' + (b + 1.2 + c.ppl.length * .3).toFixed(2) + '">' + esc(c.note) + "</div>";
+      h += "</div>";
+    });
+    return h + "</div>";
+  }
+  $$("[data-org]").forEach(function (el) { el.innerHTML = renderOrg(ORGS[el.getAttribute("data-org")]); });
+
+  var MINIS = {
+    minis1: [
+      { l: "logo-zenvia.jpg", bg: "#000", n: "Zenvia", lv: [[{ n: "João HVG", r: "Gestão do projeto", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "Matheus", r: "BDR" }, { n: "Wesley", r: "BDR" }]] },
+      { l: "logo-puj.jpg", bg: "#171918", n: "PUJ Advogados", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "BDR", ph: 1 }]] },
+      { l: "logo-xone.jpg", bg: "#fff", n: "xOne Cloud", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }, { n: "João HVG", r: "Acompanha", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "Bruno", r: "Prospecção" }]] }
+    ],
+    minis2: [
+      { l: "logo-global.jpg", bg: "#fff", n: "Global América", lv: [[{ n: "João HVG", r: "Gestão comercial", k: 1 }]], note: "Gestão comercial do projeto." },
+      { l: "logo-sanpietro.jpg", bg: "#5b0011", n: "San Pietro", lv: [[{ n: "João HVG", r: "Gestão", k: 1 }]], note: "Gestão do projeto." },
+      { l: "logo-morestoni.jpg", bg: "#081023", n: "Morestoni Advogados", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }, { n: "João HVG", r: "Acompanha", k: 1 }]], note: "Desenvolvimento de tecnologia e frentes em desenvolvimento." }
+    ]
+  };
+  Object.keys(MINIS).forEach(function (id) {
+    $("#" + id).innerHTML = MINIS[id].map(function (m, mi) {
+      var o = mi * .8, h = '<div class="mini og" style="--o:' + o.toFixed(2) + '"><div class="lt2" style="background:' + m.bg + '"><img src="' + m.l + '" alt="' + m.n + '" /></div>';
+      m.lv.forEach(function (lv, li) {
+        if (li) h += stem(o + li * .8);
+        h += '<div class="lv">' + lv.map(function (p, pi) { return pill(p, o + .6 + li * .8 + pi * .2); }).join("") + "</div>";
+      });
+      if (m.note) h += '<p class="mnote og" style="--o:' + (o + 2.4).toFixed(2) + '">' + esc(m.note) + "</p>";
+      return h + "</div>";
+    }).join("");
+  });
+
+  /* ---- blog ---- */
+  var POSTS = [["Como organizamos uma cadência de contato", "Prospecção · Time BLU"], ["O que aprendi no meu primeiro mês", "Aprendizado · Time BLU"], ["3 erros ao qualificar um lead", "Qualificação · Time BLU"], ["Seu texto entra aqui", "Você pode ser o próximo autor"]];
+  $("#blogFeed").innerHTML = POSTS.map(function (p, i) { return '<div class="pst' + (i === 3 ? " you" : "") + '" style="--o:' + i + '"><i class="dot' + (i === 3 ? " hl" : "") + '"></i><div><b>' + esc(p[0]) + "</b><small>" + esc(p[1]) + "</small></div></div>"; }).join("");
+
+  /* ---- confete de pontos ---- */
+  function confetti(layer, x, y, n) {
+    var cf = document.createElement("div"); cf.className = "cf"; cf.style.left = x + "px"; cf.style.top = y + "px";
+    var cols = ["#E0B77E", "#F4F0E8", "#F0C98F", "#ffffff"];
+    for (var i = 0; i < (n || 60); i++) {
+      var e = document.createElement("i"), a = Math.random() * 6.283, r = 200 + Math.random() * 560;
+      e.style.setProperty("--x", Math.cos(a) * r + "px"); e.style.setProperty("--y", (Math.sin(a) * r * 0.7 - 100) + "px");
+      e.style.setProperty("--w", (8 + Math.random() * 18) + "px"); e.style.setProperty("--c", cols[i % cols.length]);
+      e.style.animationDelay = (Math.random() * 0.25) + "s"; cf.appendChild(e);
+    }
+    layer.appendChild(cf); setTimeout(function () { if (cf.parentNode) cf.parentNode.removeChild(cf); }, 2600);
+  }
+
+  /* ---- sorteio (parece que todo mundo está no sorteio; sai um dos cinco, sem repetir) ---- */
+  var RF_WIN = ["Pedro Lobo", "João Emanuel", "Lucas Araújo", "Aline", "João Gama"];
+  var QUESTIONS = ["O que você mais evoluiu em 2026?", "O que você aprendeu este ano que leva para a vida?", "Qual foi a sua maior conquista pessoal em 2026?", "Qual momento de 2026 te deixou mais orgulhoso de estar na BLU?", "O que a BLU pode fazer para você crescer ainda mais em 2027?", "Quem do time te ajudou este ano, e como?", "Qual é o seu objetivo para 2027?"];
+  var POOL = (function () {
+    var seen = {}, out = [];
+    function add(n) { if (n && n !== "BDR" && n !== "Closer" && !seen[n]) { seen[n] = 1; out.push(n); } }
+    Object.keys(ORGS).forEach(function (k) {
+      var d = ORGS[k]; add(d.root.n); if (d.mid) add(d.mid.n);
+      d.cols.forEach(function (c) { if (c.lead) add(c.lead.n); c.ppl.forEach(function (p) { add(typeof p === "string" ? p : p.n); }); });
+    });
+    Object.keys(MINIS).forEach(function (k) { MINIS[k].forEach(function (m) { m.lv.forEach(function (lv) { lv.forEach(function (p) { add(p.n); }); }); }); });
+    RF_WIN.forEach(add); return out;
+  })();
+  var rfName = $("#rfName"), rfQ = $("#rfQ"), rfBtn = $("#rfDraw"), rfQb = $("#rfQb"), burst = $("#burst"), usedW = [], usedQ = [], rfBusy = false;
+  function pickNew(arr, used) {
+    var left = arr.filter(function (x) { return used.indexOf(x) < 0; });
+    if (!left.length) { used.length = 0; left = arr.slice(); }
+    var v = left[Math.floor(Math.random() * left.length)]; used.push(v); return v;
+  }
+  function spin(el, texts, fin, ticks, base, spread, done) {
+    var i = 0;
+    (function step() {
+      var s = document.createElement("span");
+      if (i >= ticks) { s.className = "fin"; s.textContent = fin; el.innerHTML = ""; el.appendChild(s); if (done) done(); return; }
+      var t; do { t = texts[Math.floor(Math.random() * texts.length)]; } while (t === fin && texts.length > 1);
+      s.textContent = t; el.innerHTML = ""; el.appendChild(s); i++;
+      setTimeout(step, base + Math.pow(i / ticks, 3) * spread);
+    })();
+  }
+  function drawName() {
+    if (rfBusy) return; rfBusy = true; rfBtn.disabled = true;
+    var w = pickNew(RF_WIN, usedW);
+    spin(rfName, POOL, w, REDUCE ? 1 : 30, 45, 430, function () { rfBusy = false; rfBtn.disabled = false; if (!REDUCE) confetti(burst, 520, 700, 70); });
+  }
+  function drawQ() { if (rfQb.disabled) return; rfQb.disabled = true; spin(rfQ, QUESTIONS, pickNew(QUESTIONS, usedQ), REDUCE ? 1 : 12, 70, 300, function () { rfQb.disabled = false; }); }
+  rfBtn.addEventListener("click", function (e) { e.stopPropagation(); drawName(); rfBtn.blur(); });
+  rfQb.addEventListener("click", function (e) { e.stopPropagation(); drawQ(); rfQb.blur(); });
+
+  /* ---- passos dentro do slide (data-steps) ---- */
+  var step = 0, maxStep = 0, stpEl = document.createElement("div"); stpEl.className = "stp"; stage.appendChild(stpEl);
+  function stpDraw() {
+    if (!maxStep) { stpEl.className = "stp"; return; }
+    var h = ""; for (var i = 0; i <= maxStep; i++) h += '<i class="' + (i <= step ? "on" : "") + '"></i>';
+    stpEl.innerHTML = h; stpEl.className = "stp on";
+  }
+  function setStep(k, quiet) {
+    var sl = slides[cur]; step = k;
+    for (var i = 1; i <= 6; i++) sl.classList.toggle("s" + i, i <= k);
+    var fin = maxStep > 0 && k === maxStep; sl.classList.toggle("rv", fin);
+    stpDraw();
+    if (fin && !quiet && !REDUCE) setTimeout(function () { if (slides[cur] === sl && step === maxStep) confetti(sl, 960, 520, 90); }, 500);
+  }
+  function clearSteps(sl) { for (var i = 1; i <= 6; i++) sl.classList.remove("s" + i); sl.classList.remove("rv"); }
+
   /* ---- roleta de nomes ---- */
   var reel = $("#reel"), ri = $$("i", reel), rn = -1, rt = null;
   function nextName() {
@@ -113,17 +266,17 @@
   /* ---- navegação ---- */
   var pbar = $("#pbar"); pbar.innerHTML = slides.map(function () { return "<i></i>"; }).join(""); $("#ct").textContent = pad(N);
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
-  function show(i, instant) {
+  function show(i, instant, atEnd) {
     i = Math.max(0, Math.min(N - 1, i)); if (i === cur || lock) return;
     var dir = i > cur ? "f" : "b", old = slides[cur], nw = slides[i];
     THEMES.forEach(function (t) { stage.classList.remove(t); });
     stage.classList.add(Array.prototype.filter.call(nw.classList, function (c) { return THEMES.indexOf(c) > -1; })[0]);
     if (old) {
       old.classList.remove("on"); old.classList.add("leave", "leave-" + dir);
-      lock = 1; setTimeout(function () { old.classList.remove("leave", "leave-f", "leave-b"); lock = 0; }, instant ? 0 : 1000);
+      lock = 1; setTimeout(function () { old.classList.remove("leave", "leave-f", "leave-b"); lock = 0; if (slides[cur] !== old) clearSteps(old); }, instant ? 0 : 1000);
     }
     nw.classList.add("on"); if (!instant && old) { nw.classList.add("enter-" + dir); setTimeout(function () { nw.classList.remove("enter-f", "enter-b"); }, 1050); }
-    cur = i;
+    cur = i; clearSteps(nw); maxStep = +nw.getAttribute("data-steps") || 0; step = 0; stpDraw(); if (atEnd && maxStep) setStep(maxStep, true);
     $("#cn").textContent = pad(i + 1);
     $$("i", pbar).forEach(function (b, k) { b.classList.toggle("on", k <= i); });
     counters(nw);
@@ -131,7 +284,8 @@
     if (nw.getAttribute("data-t") === "O nome") reelStart(); else setTimeout(reelStop, 1050);
     try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
   }
-  function next() { show(cur + 1); } function prev() { show(cur - 1); }
+  function next() { if (maxStep > 0 && step < maxStep) { setStep(step + 1); return; } show(cur + 1); }
+  function prev() { if (maxStep > 0 && step > 0) { setStep(step - 1); return; } show(cur - 1, false, true); }
   function setAuto(on) {
     if (auto) { clearInterval(auto); auto = null; }
     if (on) auto = setInterval(function () { if (cur >= N - 1) { clearInterval(auto); auto = null; } else next(); }, 9000);
@@ -144,8 +298,11 @@
     else if (k === "Home") show(0); else if (k === "End") show(N - 1);
     else if (k === "f" || k === "F") { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
     else if (k === "a" || k === "A") setAuto(!auto);
+    else if ((k === "s" || k === "S") && slides[cur].classList.contains("raffle")) drawName();
+    else if ((k === "q" || k === "Q") && slides[cur].classList.contains("raffle")) drawQ();
   });
   stage.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("button")) return;
     var r = stage.getBoundingClientRect(); setAuto(false);
     if (e.clientX - r.left < r.width * 0.22) prev(); else next();
   });
