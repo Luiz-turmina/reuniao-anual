@@ -417,6 +417,12 @@ b{font-weight:800}
 .ohead small{display:block;font:600 21px var(--body);opacity:.8;margin-top:3px}
 .ppls{display:grid;gap:10px;width:100%;grid-template-columns:1fr}
 .ppls[data-c="2"]{grid-template-columns:1fr 1fr}
+.ppls[data-c="3"]{grid-template-columns:repeat(3,1fr)}
+.tech-o .orgbox{margin-top:50px}
+.tech-o .ocols{width:1100px}
+.tech-o .pp b{font-size:34px}
+.tech-o .pp small{font-size:24px}
+.tech-o .onote{font-size:28px}
 .onote{font:500 22px/1.25 var(--body);color:var(--mut);text-align:center;max-width:90%}
 .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:8px}
 .mini{border:3px solid var(--line);border-radius:24px;padding:30px 28px 32px;background:var(--soft);display:flex;flex-direction:column;align-items:center;min-height:420px}

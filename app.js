@@ -101,6 +101,10 @@
       ]
     }
   };
+  ORGS.tech = {
+    root: { n: "João Gonçalves", r: "Lidera a tecnologia", k: 1 },
+    cols: [{ t: "Time de tecnologia", s: "Desenvolvimento", c: 3, ppl: ["Pedro Ferri", "Rebeca", { n: "Cauã", r: "Recém-contratado" }], note: "Tecnologia no centro da BLU" }]
+  };
   function renderOrg(d) {
     var h = pill(d.root, 0);
     if (d.mid) h += stem(.4) + pill(d.mid, .8);
@@ -120,7 +124,7 @@
   var MINIS = {
     minis1: [
       { l: "logo-zenvia.jpg", bg: "#000", n: "Zenvia", lv: [[{ n: "João Gonçalves", r: "Gestão do projeto", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "Matheus", r: "BDR" }, { n: "Wesley", r: "BDR" }]] },
-      { l: "logo-puj.jpg", bg: "#171918", n: "PUJ Advogados", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "BDR", ph: 1 }]] },
+      { l: "logo-puj.jpg", bg: "#171918", n: "PUJ Advogados", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "Fábio", r: "BDR" }]] },
       { l: "logo-xone.jpg", bg: "#fff", n: "xOne Cloud", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }, { n: "João Gonçalves", r: "Acompanha", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "Bruno", r: "Prospecção" }]] }
     ],
     minis2: [
