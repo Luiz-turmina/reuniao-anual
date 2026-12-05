@@ -11,13 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=4" />
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
 <div class="stage t-navy" id="stage">
 
-<header class="hdr"><img class="logo logo-d" src="logo-blu-branca.svg" alt="BLU" /><img class="logo logo-l" src="logo-blu-cor.png" alt="BLU" /><span class="cnt"><b id="cn">01</b> / <span id="ct">36</span></span></header>
+<header class="hdr"><img class="logo logo-d" src="logo-blu-branca.svg" alt="BLU" /><img class="logo logo-l" src="logo-blu-cor.png" alt="BLU" /><span class="cnt"><b id="cn">01</b> / <span id="ct">33</span></span></header>
 <div class="pbar" id="pbar"></div>
 <div class="hint" id="hint">→ avança · ← volta · F tela cheia · A modo automático</div>
 
@@ -40,7 +40,7 @@
     </ul>
   </div>
   <div class="phs">
-    <div class="phone" data-a="u"><img src="origem-chat.jpg" alt="Conversa de 14 de fevereiro, o dia em que a BLU começou" /></div>
+    <div class="phone" data-a="u"><img src="origem-chat.jpg?v=4" alt="Conversa de 14 de fevereiro, o dia em que a BLU começou" /></div>
     <div class="phone" data-a="u" style="--d:.25s"><img src="origem-logo.jpg" alt="Primeira versão da logo da BLU" /></div>
   </div>
 </section>
@@ -116,35 +116,53 @@
 </section>
 
 <!-- 09 · TECNOLOGIA NO CENTRO -->
-<section class="sl t-navy" data-t="Tecnologia no centro">
+<section class="sl t-navy orbs" data-t="Tecnologia no centro">
   <div class="orb-top"><p class="eb" data-a>O que a BLU faz hoje</p><h2 class="hd m">Tecnologia no <em>centro</em> de tudo.</h2></div>
   <div class="orb" data-a="f">
-    <svg class="orb-svg" viewBox="0 0 1680 440" aria-hidden="true">
-      <g class="ol"><path d="M840 220 L250 100"/><path d="M840 220 L250 370"/><path d="M840 220 L840 34"/><path d="M840 220 L1430 100"/><path d="M840 220 L1430 370"/></g>
+    <svg class="orb-svg" viewBox="0 0 1560 400" aria-hidden="true">
+      <g class="ol"><path d="M780 200 L230 100"/><path d="M780 200 L230 312"/><path d="M780 200 L780 36"/><path d="M780 200 L1330 100"/><path d="M780 200 L1330 312"/></g>
     </svg>
-    <div class="core"><i class="ring r1"></i><i class="ring r2"></i><b>Tecnologia</b><span>CapiBLU · Bluutime · e mais</span></div>
-    <span class="sv og" style="left:250px;top:100px;--o:1">Consultoria</span>
-    <span class="sv og" style="left:250px;top:370px;--o:2">Estruturação comercial</span>
-    <span class="sv og" style="left:840px;top:34px;--o:3">Times terceirizados</span>
-    <span class="sv og" style="left:1430px;top:100px;--o:4">Gestão comercial</span>
-    <span class="sv og" style="left:1430px;top:370px;--o:5">Prospecção e atendimento</span>
+    <div class="core"><i class="ring r1"></i><i class="ring r2"></i><b>Tecnologia</b><span>CapiBLU · Bluutime<br>Distribuidor</span></div>
+    <span class="sv og" style="left:230px;top:100px;--o:1">Consultoria</span>
+    <span class="sv og" style="left:230px;top:312px;--o:2">Estruturação comercial</span>
+    <span class="sv og" style="left:780px;top:36px;--o:3">Times terceirizados</span>
+    <span class="sv og" style="left:1330px;top:100px;--o:4">Gestão comercial</span>
+    <span class="sv og" style="left:1330px;top:312px;--o:5">Prospecção e atendimento</span>
   </div>
-  <p class="orb-t" data-a>A BLU continua entregando consultoria, estruturação, times e gestão. A diferença é o que fica no centro: <b>tecnologia que potencializa cada serviço</b> e entrega mais resultado. Agora vamos mostrar o que exatamente a BLU está fazendo.</p>
+  <div class="orb-b">
+    <p class="orb-t" data-a>A BLU continua entregando consultoria, estruturação, times e gestão. A diferença é o que fica no centro: <b>tecnologia que potencializa cada serviço</b> e entrega mais resultado.</p>
+    <span class="orb-go" data-a>Agora, o que a BLU está fazendo <i>→</i></span>
+  </div>
 </section>
 
-<!-- 10 · SITE NOVO -->
-<section class="sl t-gold site" data-t="Site novo">
+<!-- 10 · SITE NOVO + BLOG -->
+<section class="sl t-gold site" data-t="Site novo e Blog" data-steps="1" data-nocf>
   <div class="txt">
-    <p class="eb" data-a>Para mostrar</p>
-    <h2 class="hd xl">O <em>novo site</em> da BLU.</h2>
-    <p class="sub" data-a>Vamos abrir juntos.</p>
+    <div class="tx h1">
+      <p class="eb" data-a>Para mostrar</p>
+      <h2 class="hd xl">O <em>novo site</em> da BLU.</h2>
+      <p class="sub" data-a>Vamos abrir juntos.</p>
+    </div>
+    <div class="tx g g1">
+      <p class="eb">Dentro dele · Dar voz a todo mundo</p>
+      <h2 class="hd xl bl">O <em>Blog BLU.</em></h2>
+      <p class="sub">Um espaço para <b>todo mundo publicar</b> o que aprende. Queremos ser uma fonte de informação.</p>
+    </div>
   </div>
   <div class="brw" data-a="s">
     <div class="bar-t"><i></i><i></i><i></i><span></span></div>
     <div class="bw-b">
-      <div class="bw-h"><b>blu</b><span></span><span></span><span></span></div>
-      <div class="bw-hero"><i class="l1"></i><i class="l2"></i><i class="l3"></i><div class="bw-dots"></div></div>
-      <div class="bw-cards"><i></i><i></i><i></i></div>
+      <div class="bw-h"><b>blu</b><span></span><span></span><span class="nv"><u>Blog</u></span></div>
+      <div class="pgs">
+        <div class="pg pg-home">
+          <div class="bw-hero"><i class="l1"></i><i class="l2"></i><i class="l3"></i><div class="bw-dots"></div></div>
+          <div class="bw-cards"><i></i><i></i><i></i></div>
+        </div>
+        <div class="pg pg-blog">
+          <div class="bg-top"><b>Blog</b><i class="bg-new">+ Escrever</i></div>
+          <div class="bg-feed" id="blogFeed"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -158,9 +176,9 @@
       <p>a BLU de hoje, comparada ao <b>primeiro ano</b>.</p>
     </div>
     <div class="stat" data-a="r">
-      <b><span data-count="34">34</span></b>
+      <b><span data-count="38">38</span></b>
       <p>pessoas no time. Em janeiro de 2025 éramos <b>cerca de 15</b>.</p>
-      <div class="ppl" data-ppl="34:15"></div>
+      <div class="ppl" data-ppl="38:15"></div>
     </div>
   </div>
 </section>
@@ -277,9 +295,9 @@
       <div class="build"></div><div class="build-l">Construção em andamento</div>
     </div>
     <div class="tool o" data-a="u" style="--d:.3s">
-      <span class="tag">Em aberto</span>
-      <h3>+ novas</h3>
-      <p>As demais tecnologias que desenvolvemos entram aqui. O HVG vai aprimorar e completar este espaço.</p>
+      <span class="tag">Nova ferramenta</span>
+      <h3>Distribuidor</h3>
+      <p>Mais uma ferramenta da BLU. Agora vamos ver por dentro.</p>
       <div class="plus"><i></i><i></i><i></i></div>
     </div>
   </div>
@@ -354,19 +372,6 @@
   <p class="note" data-a style="--d:1.2s">O que você já sabe de vendas melhora as ferramentas. <em>Falta somar tecnologia.</em></p>
 </section>
 
-<!-- 28 · BLOG -->
-<section class="sl t-paper blogs" data-t="Blog BLU">
-  <div class="txt">
-    <p class="eb" data-a>Dar voz a todo mundo</p>
-    <h2 class="hd l">O <em>Blog BLU.</em></h2>
-    <p class="sub" data-a>Um espaço para <b>todo mundo publicar</b> o que aprende. Queremos ser uma fonte de informação.</p>
-  </div>
-  <div class="blog" data-a="s">
-    <div class="bg-h"><b>blu</b><span>Blog</span><i class="bg-new">+ Escrever</i></div>
-    <div class="bg-feed" id="blogFeed"></div>
-  </div>
-</section>
-
 <!-- 29 · SORTE -->
 <section class="sl t-gold" data-t="Competência">
   <p class="eb" data-a>Em 2027 vai exigir</p>
@@ -377,87 +382,131 @@
 
 <!-- 30 · GESTÃO DE PESSOAS -->
 <section class="sl t-paper mgmt" data-t="Gestão de pessoas">
-  <div class="mg-top">
-    <div>
-      <p class="eb" data-a>Gestão de pessoas</p>
-      <h2 class="hd m">Em 2026 não conseguimos acompanhar cada um de perto. <em>Isso muda.</em></h2>
-    </div>
-  </div>
+  <p class="eb" data-a>Meta 2027 · Gestão de pessoas</p>
+  <h2 class="hd m">Tecnologia no centro. <em>Pessoas extraordinárias.</em></h2>
   <div class="mg-b">
     <div class="mg-l" data-a>
-      <p>Foi uma falha nossa. Em 2027, <b>Luiz e João HVG vão fazer a gestão de perto</b> com cada pessoa: ajudar a se desenvolver e trilhar os passos de cada um. Estamos organizando processos e colocando tecnologia justamente para ter esse tempo.</p>
+      <p>Em 2026 não conseguimos acompanhar cada um de perto. Nossa meta para 2027: tornar isso <b>prioridade para o time</b>. É necessário para crescermos.</p>
+      <p class="mg-k">Todos precisam se desenvolver. E vamos fazer muito disso.</p>
     </div>
-    <div class="mg-s">
-      <div class="ms" data-a="s" style="--d:.5s"><b><span data-count="70">70</span><small>%</small></b><span>ou mais da variação no engajamento de um time vem do gestor</span><i>Gallup</i></div>
-      <div class="ms" data-a="s" style="--d:.7s"><b>≈3x</b><span>mais chance de engajamento quando o gestor tem reuniões regulares com o time</span><i>Gallup</i></div>
+    <div class="mg-r">
+      <span class="mg-ref" data-a>Uma referência para empresas de serviço, onde o resultado é feito por pessoas</span>
+      <div class="mg-s">
+        <div class="ms" data-a="s" style="--d:.5s"><b><span data-count="70">70</span><small>%</small></b><span>ou mais da variação no engajamento de um time vem do gestor</span></div>
+        <div class="ms" data-a="s" style="--d:.7s"><b>≈3x</b><span>mais chance de engajamento quando o gestor tem reuniões regulares com cada pessoa</span></div>
+      </div>
+      <p class="mg-g" data-a style="--d:.9s">Gallup: instituto de pesquisa americano, referência mundial em engajamento no trabalho.</p>
     </div>
   </div>
-  <div class="ritmo" data-a="u" style="--d:.9s">
-    <div><b>Toda semana</b><span>1:1 e resultados</span></div>
-    <div><b>Todo mês</b><span>Metas e feedback</span></div>
-    <div><b>Todo trimestre</b><span>PDI e trilha de cada um</span></div>
-    <div><b>Todo ano</b><span>Reconhecimento</span></div>
+  <div class="loop" data-a="u" style="--d:.9s">
+    <span class="lp-k">Rotinas que vamos construir</span>
+    <div class="lp-row">
+      <div class="lp-n" style="--k:0"><em>01</em><b>Acompanhar</b></div>
+      <div class="lp-n" style="--k:1"><em>02</em><b>Dar feedback</b></div>
+      <div class="lp-n" style="--k:2"><em>03</em><b>Desenvolver</b></div>
+      <div class="lp-n" style="--k:3"><em>04</em><b>Reconhecer</b></div>
+    </div>
   </div>
 </section>
 
-<!-- 31 · INVESTINDO -->
-<section class="sl t-teal invest" data-t="Investindo">
-  <p class="eb" data-a>Onde a BLU investe</p>
-  <div class="trip">
-    <div data-a><b>Tecnologia</b><span>CapiBLU, Bluutime e novas soluções.</span></div>
-    <div data-a style="--d:.15s"><b>Organização</b><span>Processos claros e gestão de perto.</span></div>
-    <div data-a style="--d:.3s"><b>Pessoas</b><span>Quem cresce com a BLU cresce junto.</span></div>
-  </div>
-  <p class="big-q" data-a style="--d:.8s">Você está pronto para <em>gerir um projeto?</em></p>
-</section>
-
-<!-- 32 · FÓRMULA 2027 -->
-<section class="sl t-gold" data-t="Fórmula 2027">
-  <p class="eb" data-a>A conta de 2027</p>
-  <div class="fm">
-    <div class="fm-t" data-a="s"><span>Mais reuniões marcadas</span></div>
-    <i class="op" data-a style="--d:.2s">=</i>
-    <div class="fm-t k" data-a="s" style="--d:.3s"><span>Mais ganhos financeiros</span></div>
-  </div>
-  <p class="fm-s" data-a>Gestor, vendedor, BDR ou líder: <b>marcar mais é o começo de tudo.</b> E vem junto:</p>
-  <div class="fm-g">
-    <div data-a style="--d:.6s"><b>Mais gestão</b></div>
-    <div data-a style="--d:.75s"><b>Mais proximidade</b></div>
-    <div data-a style="--d:.9s"><b>Mais resultado</b></div>
-    <div data-a style="--d:1.05s"><b>Mais oportunidade</b></div>
-  </div>
-  <div class="ticket" data-a="u" style="--d:1.3s"><span class="tk-a"></span><b>Bônus 2027</b><span>Ingressos e viagens para as corridas da Porsche Cup. Esteja pronto.</span></div>
-</section>
-
-<!-- 33 · CONVITES -->
-<section class="sl t-navy" data-t="Convites">
-  <p class="eb" data-a>Para fechar o ano</p>
-  <div class="rows">
-    <div class="row big" style="--d:0s"><span class="n" data-a="l">1</span><div data-a style="--d:.1s"><h3>Pergunte.</h3><p>Qualquer dúvida sobre a empresa, o seu projeto ou 2027.</p></div></div>
-    <div class="row big" style="--d:.2s"><span class="n" data-a="l" style="--d:.2s">2</span><div data-a style="--d:.3s"><h3>Indique.</h3><p>A Unidas chegou assim. Conhece quem precise de um time comercial?</p></div></div>
-    <div class="row big" style="--d:.4s"><span class="n" data-a="l" style="--d:.4s">3</span><div data-a style="--d:.5s"><h3>Batize.</h3><p>Um nome melhor para o Bluutime.</p></div></div>
+<!-- 31 · INVESTINDO + A CONTA DE 2027 (um slide, dois passos) -->
+<section class="sl t-gold invest" data-t="Investindo e a conta de 2027" data-steps="2" data-nocf>
+  <div class="stk">
+    <div class="ph-a h1">
+      <p class="eb" data-a>Onde a BLU investe</p>
+      <div class="trip">
+        <div data-a><b>Tecnologia</b><span>CapiBLU, Bluutime e novas soluções.</span></div>
+        <div data-a style="--d:.15s"><b>Organização</b><span>Processos claros e gestão de perto.</span></div>
+        <div data-a style="--d:.3s"><b>Pessoas</b><span>Quem cresce com a BLU cresce junto.</span></div>
+      </div>
+      <p class="big-q" data-a style="--d:.8s">Você está pronto para <em>gerir um projeto?</em></p>
+    </div>
+    <div class="ph-b g g1">
+      <p class="eb">A conta de 2027</p>
+      <div class="fm">
+        <div class="fm-t"><span>Mais reuniões marcadas</span></div>
+        <i class="op">=</i>
+        <div class="fm-t k"><span>Mais ganhos financeiros</span></div>
+      </div>
+      <p class="fm-s">Gestor, vendedor, BDR ou líder: <b>marcar mais é o começo de tudo.</b> E vem junto:</p>
+      <div class="fm-g">
+        <div><b>Mais gestão</b></div>
+        <div><b>Mais proximidade</b></div>
+        <div><b>Mais resultado</b></div>
+        <div><b>Mais oportunidade</b></div>
+      </div>
+      <div class="ticket g g2"><span class="tk-a"></span><b>Bônus 2027</b><span>Ingressos e viagens para as corridas da Porsche Cup. Esteja pronto.</span></div>
+    </div>
   </div>
 </section>
 
-<!-- 34 · PRÊMIO ENGENHEIRO DE PISTA -->
-<section class="sl t-navy award" data-t="Prêmio Engenheiro de Pista" data-steps="3">
+<!-- 34 · PRÊMIO APEX -->
+<section class="sl t-navy award apex" data-t="Prêmio APEX" data-steps="3">
   <div class="aw-l">
-    <p class="eb" data-a>Prêmio BLU · edição 2026</p>
-    <h2 class="hd l">Engenheiro <em>de Pista.</em></h2>
-    <p class="aw-p g0v">Em uma equipe de corrida, o engenheiro de pista é quem ajusta o carro para render mais, <b>volta após volta.</b> Na BLU, é quem faz o mesmo com a nossa operação.</p>
-    <p class="aw-p g g1">Para quem aplica engenharia no dia a dia dos projetos: <b>otimiza cadências, desenha processos e deixa o time mais rápido.</b></p>
-    <div class="aw-prize g g1"><b>O prêmio</b><span>Um dia dentro do box da Porsche Cup, ao lado da equipe.</span></div>
+    <p class="eb" data-a>BLU Awards 2026</p>
+    <h2 class="hd apx-t">APEX</h2>
+    <p class="apx-sub" data-a>A Ciência da Performance</p>
+    <div class="apx-tx">
+      <div class="tb h1"><p class="apx-q">O resultado é a consequência da <em>precisão.</em></p></div>
+      <div class="tb g g1 h2">
+        <p class="aw-p">No automobilismo, <b>Apex é o ponto de tangência</b> da curva: onde o carro passa mais perto da parte interna do traçado. Em português, é o ápice, o auge da excelência.</p>
+        <p class="aw-p">Dois significados: <b>a busca pela excelência e o domínio da técnica</b> para chegar lá.</p>
+      </div>
+      <div class="tb g g2">
+        <p class="aw-p">Na BLU é a mesma lógica. Dados, ferramentas e processos só geram valor quando alguém <b>interpreta, aplica e transforma em resultado.</b> Como o engenheiro de pista, que ajusta o carro para render mais, volta após volta.</p>
+        <div class="aw-prize"><b>O prêmio</b><span>Um dia dentro do box da Porsche Cup, ao lado da equipe.</span></div>
+      </div>
+    </div>
   </div>
   <div class="aw-r">
     <div class="aw-f f0"><img src="pista-blu.jpg" alt="Carro da BLU na pista da Porsche Cup" /></div>
-    <div class="aw-f f1 g g1"><img src="pc-grid.jpg" alt="Grid de largada da Porsche Cup" /></div>
+    <div class="aw-f f1 g g2"><img src="pc-grid.jpg" alt="Grid de largada da Porsche Cup" /></div>
     <div class="aw-f f2 g g2"><img src="pc-box.jpg" alt="Box da Porsche Cup" /></div>
+
+    <div class="apx-panel" aria-hidden="true">
+      <svg viewBox="0 0 900 690">
+        <path class="rd" d="M-60 200 L520 200 A160 160 0 0 1 680 360 L680 760"/>
+        <path class="rde" d="M-60 105 L520 105 A255 255 0 0 1 775 360 L775 760"/>
+        <path class="rde" d="M-60 295 L520 295 A65 65 0 0 1 585 360 L585 760"/>
+        <path class="kb1" d="M420 295 L520 295 A65 65 0 0 1 585 360 L585 470"/>
+        <path class="kb2" d="M420 295 L520 295 A65 65 0 0 1 585 360 L585 470"/>
+        <line class="brk" x1="330" y1="105" x2="330" y2="295"/>
+        <text class="lb sm brkt" x="330" y="88" text-anchor="middle">FRENAGEM</text>
+        <path class="rl-bg" d="M-60 145 L360 145 C450 145 532 235 579 332 C630 441 735 560 735 760"/>
+        <path class="rl" pathLength="1" d="M-60 145 L360 145 C450 145 532 235 579 332 C630 441 735 560 735 760"/>
+        <g class="lab l-in"><text class="lb k" x="40" y="46">ENTRADA</text><text class="lb v" x="40" y="80">Estratégia</text></g>
+        <g class="lab l-ap">
+          <line class="ld" x1="560" y1="344" x2="470" y2="410"/>
+          <text class="lb k gd" x="456" y="425" text-anchor="end">APEX</text><text class="lb v" x="456" y="460" text-anchor="end">Ponto de tangência</text><text class="lb sm" x="456" y="490" text-anchor="end">Precisão na execução</text>
+        </g>
+        <g class="lab l-out"><line class="ld" x1="600" y1="610" x2="720" y2="610"/><text class="lb k" x="570" y="598" text-anchor="end">SAÍDA</text><text class="lb v" x="570" y="632" text-anchor="end">Resultado</text></g>
+        <g class="apx-pt"><circle class="pr" cx="579" cy="332" r="14"/><circle class="pr p2" cx="579" cy="332" r="14"/><circle class="pc" cx="579" cy="332" r="11"/></g>
+        <circle class="car" r="10"/>
+      </svg>
+      <div class="chain">
+        <span style="--k:0">Conhecimento</span><i>→</i><span style="--k:1">Estratégia</span><i>→</i><span style="--k:2">Execução</span><i>→</i><span style="--k:3">Resultado</span>
+      </div>
+    </div>
+
+    <div class="apx-map g g2">
+      <span class="mp-h">Na pista <i>→</i> Na BLU</span>
+      <div class="mp-g">
+        <div class="mp"><i>Telemetria</i><b>Análise de dados e indicadores</b></div>
+        <div class="mp"><i>Engenharia de pista</i><b>Construção e melhoria de processos</b></div>
+        <div class="mp"><i>Traçado ideal</i><b>Definição da estratégia</b></div>
+        <div class="mp"><i>Ponto de frenagem</i><b>Leitura do cenário e decisão</b></div>
+        <div class="mp k"><i>Apex</i><b>Precisão na execução</b></div>
+        <div class="mp"><i>Tempo de volta</i><b>Resultado mensurável</b></div>
+      </div>
+    </div>
   </div>
   <div class="reveal gold" id="rv1">
+    <svg class="rv-line" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-40 968 L700 968 C900 968 980 912 1180 912 L1960 912"/><circle cx="940" cy="940" r="10"/></svg>
     <div class="rv-in">
-      <span class="rv-k">Engenheiro de Pista · 2026</span>
+      <span class="rv-k">Prêmio APEX · BLU Awards 2026</span>
       <div class="rv-name">João Castral</div>
-      <p>Com a BLU desde o dia zero. Acabou de se formar em engenharia e já aplica cada pedaço dela nos nossos projetos.</p>
+      <p>Com a BLU desde o dia zero. Por transformar conhecimento em estratégia, estratégia em execução e execução em resultados.</p>
+      <span class="rv-s">APEX · A Ciência da Performance &nbsp;·&nbsp; O resultado é a consequência da precisão.</span>
     </div>
   </div>
 </section>
@@ -469,9 +518,9 @@
     <h2 class="hd l">Todo ano, <em>uma pessoa</em> leva o relógio.</h2>
     <p class="aw-p">Quem mais contribuiu para o crescimento da BLU em 2026.</p>
     <ul class="clues">
-      <li class="g g1"><i>Pista 1</i> Gestor comercial</li>
-      <li class="g g2"><i>Pista 2</i> Conversa com todos os executivos do projeto</li>
-      <li class="g g3"><i>Pista 3</i> Ajuda a tocar um dos nossos maiores projetos</li>
+      <li class="g g1"><i>Pista 1</i> De fora de Santa Catarina</li>
+      <li class="g g2"><i>Pista 2</i> Está há mais de 1 ano na BLU</li>
+      <li class="g g3"><i>Pista 3</i> Acabou de ter um filho</li>
     </ul>
   </div>
   <div class="wt-r">
@@ -499,6 +548,6 @@
 </section>
 
 </div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

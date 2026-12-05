@@ -93,11 +93,11 @@
       ]
     },
     verdelli: {
-      root: { n: "João HVG", r: "Gestão do projeto", k: 1 },
+      root: { n: "João Gonçalves", r: "Gestão do projeto", k: 1 },
       mid: { n: "Aline", r: "Gestora direta", lead: 1 },
       cols: [
         { t: "BDRs", s: "7 a 8 pessoas", w: 1.7, c: 2, ppl: bdrs(8) },
-        { t: "Closers", s: "Fechamento", ppl: [{ n: "Daniel Gunther", r: "Closer" }, { n: "Closer", ph: 1 }] }
+        { t: "Closers", s: "Fechamento", ppl: [{ n: "Daniel Guenther", r: "Closer" }, { n: "Closer", ph: 1 }] }
       ]
     }
   };
@@ -119,14 +119,14 @@
 
   var MINIS = {
     minis1: [
-      { l: "logo-zenvia.jpg", bg: "#000", n: "Zenvia", lv: [[{ n: "João HVG", r: "Gestão do projeto", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "Matheus", r: "BDR" }, { n: "Wesley", r: "BDR" }]] },
+      { l: "logo-zenvia.jpg", bg: "#000", n: "Zenvia", lv: [[{ n: "João Gonçalves", r: "Gestão do projeto", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "Matheus", r: "BDR" }, { n: "Wesley", r: "BDR" }]] },
       { l: "logo-puj.jpg", bg: "#171918", n: "PUJ Advogados", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "BDR", ph: 1 }]] },
-      { l: "logo-xone.jpg", bg: "#fff", n: "xOne Cloud", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }, { n: "João HVG", r: "Acompanha", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "Bruno", r: "Prospecção" }]] }
+      { l: "logo-xone.jpg", bg: "#fff", n: "xOne Cloud", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }, { n: "João Gonçalves", r: "Acompanha", k: 1 }], [{ n: "Davi", r: "Líder de BDR", lead: 1 }], [{ n: "Bruno", r: "Prospecção" }]] }
     ],
     minis2: [
-      { l: "logo-global.jpg", bg: "#fff", n: "Global América", lv: [[{ n: "João HVG", r: "Gestão comercial", k: 1 }]], note: "Gestão comercial do projeto." },
-      { l: "logo-sanpietro.jpg", bg: "#5b0011", n: "San Pietro", lv: [[{ n: "João HVG", r: "Gestão", k: 1 }]], note: "Gestão do projeto." },
-      { l: "logo-morestoni.jpg", bg: "#081023", n: "Morestoni Advogados", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }, { n: "João HVG", r: "Acompanha", k: 1 }]], note: "Desenvolvimento de tecnologia e frentes em desenvolvimento." }
+      { l: "logo-global.jpg", bg: "#fff", n: "Global América", lv: [[{ n: "João Gonçalves", r: "Gestão comercial", k: 1 }]], note: "Gestão comercial do projeto." },
+      { l: "logo-sanpietro.jpg", bg: "#5b0011", n: "San Pietro", lv: [[{ n: "João Gonçalves", r: "Gestão", k: 1 }]], note: "Gestão do projeto." },
+      { l: "logo-morestoni.jpg", bg: "#081023", n: "Morestoni Advogados", lv: [[{ n: "Luiz Turmina", r: "Acompanha", k: 1 }, { n: "João Gonçalves", r: "Acompanha", k: 1 }]], note: "Desenvolvimento de tecnologia e frentes em desenvolvimento." }
     ]
   };
   Object.keys(MINIS).forEach(function (id) {
@@ -143,7 +143,7 @@
 
   /* ---- blog ---- */
   var POSTS = [["Como organizamos uma cadência de contato", "Prospecção · Time BLU"], ["O que aprendi no meu primeiro mês", "Aprendizado · Time BLU"], ["3 erros ao qualificar um lead", "Qualificação · Time BLU"], ["Seu texto entra aqui", "Você pode ser o próximo autor"]];
-  $("#blogFeed").innerHTML = POSTS.map(function (p, i) { return '<div class="pst' + (i === 3 ? " you" : "") + '" style="--o:' + i + '"><i class="dot' + (i === 3 ? " hl" : "") + '"></i><div><b>' + esc(p[0]) + "</b><small>" + esc(p[1]) + "</small></div></div>"; }).join("");
+  $("#blogFeed").innerHTML = POSTS.map(function (p, i) { return '<div class="bp' + (i === 3 ? " you" : "") + '" style="--o:' + i + '"><i class="dot' + (i === 3 ? " hl" : "") + '"></i><div><b>' + esc(p[0]) + "</b><small>" + esc(p[1]) + "</small></div></div>"; }).join("");
 
   /* ---- confete de pontos ---- */
   function confetti(layer, x, y, n) {
@@ -159,7 +159,7 @@
   }
 
   /* ---- sorteio (parece que todo mundo está no sorteio; sai um dos cinco, sem repetir) ---- */
-  var RF_WIN = ["Pedro Lobo", "João Emanuel", "Lucas Araújo", "Aline", "João Gama"];
+  var RF_WIN = ["Pedro Lobo", "João Castral", "Lucas Araújo", "Aline", "João Gama"];
   var QUESTIONS = ["O que você mais evoluiu em 2026?", "O que você aprendeu este ano que leva para a vida?", "Qual foi a sua maior conquista pessoal em 2026?", "Qual momento de 2026 te deixou mais orgulhoso de estar na BLU?", "O que a BLU pode fazer para você crescer ainda mais em 2027?", "Quem do time te ajudou este ano, e como?", "Qual é o seu objetivo para 2027?"];
   var POOL = (function () {
     var seen = {}, out = [];
@@ -208,7 +208,7 @@
     for (var i = 1; i <= 6; i++) sl.classList.toggle("s" + i, i <= k);
     var fin = maxStep > 0 && k === maxStep; sl.classList.toggle("rv", fin);
     stpDraw();
-    if (fin && !quiet && !REDUCE) setTimeout(function () { if (slides[cur] === sl && step === maxStep) confetti(sl, 960, 520, 90); }, 500);
+    if (fin && !quiet && !REDUCE && !sl.hasAttribute("data-nocf")) setTimeout(function () { if (slides[cur] === sl && step === maxStep) confetti(sl, 960, 520, 90); }, 500);
   }
   function clearSteps(sl) { for (var i = 1; i <= 6; i++) sl.classList.remove("s" + i); sl.classList.remove("rv"); }
 
